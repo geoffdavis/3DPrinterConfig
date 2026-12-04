@@ -1,5 +1,28 @@
 # Voronica Firmware Update Procedures
 
+> **voronica is moving to NixOS (2026-12).** Nix builds every MCU's firmware
+> from the same pinned Klipper as the host, and flashing is one command per
+> MCU, run on voronica with the printer idle and cool:
+>
+> ```sh
+> sudo klipper-flash-mcu       # Spider 2.2, Katapult over /dev/serial0
+> sudo klipper-flash-sb2040    # SB2040, Katapult (CanBoot) over can0
+> sudo klipper-flash-tinyfan   # TinyFan, Katapult over USB
+> sudo klipper-flash-tr        # TradRack SKR Mini E3 V2, Katapult over USB
+> ```
+>
+> The Spider is no longer a USB-to-CAN bridge: it talks to the Pi over the
+> GPIO UART (USART1, PA9/PA10), and the Seeed CAN-FD HAT carries the
+> SB2040. Its Katapult goes on once over ROM DFU (BOOT0 jumper, reset, a USB
+> cable, `sudo klipper-install-katapult-mcu`). The TinyFan needs Katapult
+> installed by hand from BOOTSEL before its first flash.
+>
+> How that works: [nix-personal `docs/klipper-printers.md`](https://github.com/geoffdavis/nix-personal/blob/main/docs/klipper-printers.md).
+> The Kconfig files the builds use live in nix-personal
+> `hosts/voronica/firmware/`. The procedures below are the Raspberry Pi OS
+> way; they still describe the boards (bootloaders, jumpers, offsets) and
+> are the fallback for reinstalling a bootloader.
+
 One of the annoying things about Klipper is that updating the MCUs isn't an easy task. Each MCU has to be compiled individually, and this can clobber your firmware configuration files if you're not careful.
 
 In the klipper-build directory, I keep some of the menuconfig output for the various MCUs.
