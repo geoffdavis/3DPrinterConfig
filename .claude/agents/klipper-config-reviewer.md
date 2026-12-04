@@ -31,7 +31,7 @@ You are a specialized reviewer for Klipper 3D printer configuration changes. You
 
 #### Hodad (Voron v0.2r1)
 - Pin names should use bigtreetech-skr-pico-v1.0.cfg mappings
-- PRINT_START params: BED, EXTRUDER, CHAMBER (note: EXTRUDER not HOTEND)
+- PRINT_START params: BED, EXTRUDER, CHAMBER, SOAK (note: EXTRUDER not HOTEND)
 - CAN bus: BTT EBB36 toolhead
 
 ## Output Format
