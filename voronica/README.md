@@ -6,12 +6,15 @@ FYSETC Voron 2.4 Kit with 2.4R2 mods applied. Slice Mosquito Magnum hotend, opti
 
 ## Overview
 
-* FYSETC Spider 2.2 mainboard (USB-CAN bridge mode)
+* Raspberry Pi 4 running NixOS (nix-personal `hosts/voronica/`), powered by the Spider
+* FYSETC Spider 2.2 mainboard on the Pi's GPIO UART
+* Seeed CAN-BUS(FD) HAT v1.0 on the Pi: can0 to the toolhead
 * Mellow SB2040 CAN bus toolhead
 * Slice Mosquito Magnum hotend (Revo V6 alternate)
 * Bondtech CHT nozzles
-* Happy Hare MMU2S multi-material unit
-* Fluidd / Mainsail web UI
+* TradRack multi-material unit (BTT SKR Mini E3 V2) with Happy Hare (not yet on the NixOS host)
+* Waveshare 4.3" DSI touchscreen
+* Mainsail web UI
 
 ## Modifications
 
