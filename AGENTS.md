@@ -121,7 +121,7 @@ This is **not a software project** with a build system, tests, or CI/CD. It is a
 
 ### Key Macros (Hodad)
 
-- `PRINT_START`: Params: `BED`, `EXTRUDER`, `CHAMBER` (note: uses `EXTRUDER` not `HOTEND`)
+- `PRINT_START`: Params: `BED`, `EXTRUDER`, `CHAMBER`, `SOAK` (minutes; default 10 when BED >= 90) (note: uses `EXTRUDER` not `HOTEND`)
 - `PRINT_END` / `CANCEL_PRINT` / `_FINALIZE_PRINT`: Shared cleanup logic
 
 ### Board Pin Aliases

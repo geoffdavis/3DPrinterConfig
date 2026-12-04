@@ -61,6 +61,6 @@ You are editing Klipper 3D printer configuration files. These files directly con
 - MQTT integration with Home Assistant (in moonraker.conf)
 
 ### Hodad (Voron v0.2r1)
-- PRINT_START params: `BED`, `EXTRUDER`, `CHAMBER` (note: `EXTRUDER` not `HOTEND`)
+- PRINT_START params: `BED`, `EXTRUDER`, `CHAMBER`, `SOAK` (minutes; default 10 when BED >= 90) (note: `EXTRUDER` not `HOTEND`)
 - CAN bus: BTT EBB36 toolhead
 - Shared cleanup via `_FINALIZE_PRINT`
